@@ -1,0 +1,18 @@
+# Build outputs & binaries (distributed via GitHub Releases)
+bin/
+obj/
+build/
+dist/
+/NWDToIFCGabotoxic.bundle/
+*.pdb
+*.zip
+*.user
+*.suo
+.vs/
+.vscode/
+*.log
+*.ifc
+*.ifczip
+*.nwd
+*.nwc
+*.nwf

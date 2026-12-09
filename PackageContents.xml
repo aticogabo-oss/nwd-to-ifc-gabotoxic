@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="3.0" Version="1.0.0.0" Author="Gabotoxic"
+    ProductCode="{7B8E4A21-9C3D-4F12-A84E-6D2F901B3C47}"
+    Name="NWD to IFC Gabotoxic"
+    Description="Exportador multi-software de Navisworks (.nwd/.nwf/.nwc) a IFC4/IFC2x3 optimizado para Plant 3D, Advance Steel, Tekla, Revit, Civil 3D, Smart 3D y AVEVA E3D.">
+  <CompanyDetails Name="Gabotoxic" />
+
+  <!-- Navisworks 2027 (API v24) -->
+  <Components Description="2027 Manage">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN" SeriesMin="Nw24" SeriesMax="Nw24" />
+    <ComponentEntry AppType="ManagedPlugin" ModuleName=".\2027\NwdToIfcGabotoxic.dll" />
+  </Components>
+  <Components Description="2027 Simulate">
+    <RuntimeRequirements OS="Win64" Platform="NAVSIM" SeriesMin="Nw24" SeriesMax="Nw24" />
+    <ComponentEntry AppType="ManagedPlugin" ModuleName=".\2027\NwdToIfcGabotoxic.dll" />
+  </Components>
+
+  <!-- Navisworks 2026 (API v23) -->
+  <Components Description="2026 Manage">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN" SeriesMin="Nw23" SeriesMax="Nw23" />
+    <ComponentEntry AppType="ManagedPlugin" ModuleName=".\2026\NwdToIfcGabotoxic.dll" />
+  </Components>
+  <Components Description="2026 Simulate">
+    <RuntimeRequirements OS="Win64" Platform="NAVSIM" SeriesMin="Nw23" SeriesMax="Nw23" />
+    <ComponentEntry AppType="ManagedPlugin" ModuleName=".\2026\NwdToIfcGabotoxic.dll" />
+  </Components>
+
+  <!-- Navisworks 2025 (API v22) -->
+  <Components Description="2025 Manage">
+    <RuntimeRequirements OS="Win64" Platform="NAVMAN" SeriesMin="Nw22" SeriesMax="Nw22" />
+    <ComponentEntry AppType="ManagedPlugin" ModuleName=".\2025\NwdToIfcGabotoxic.dll" />
+  </Components>
+  <Components Description="2025 Simulate">
+    <RuntimeRequirements OS="Win64" Platform="NAVSIM" SeriesMin="Nw22" SeriesMax="Nw22" />
+    <ComponentEntry AppType="ManagedPlugin" ModuleName=".\2025\NwdToIfcGabotoxic.dll" />
+  </Components>
+
+</ApplicationPackage>

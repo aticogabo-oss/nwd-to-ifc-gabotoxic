@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Manual de Instalación y Uso — NWD to IFC Gabotoxic</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 11mm 13mm 11mm 13mm;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    color: #1e293b;
+    background: #ffffff;
+    font-size: 9.2pt;
+    line-height: 1.43;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .page {
+    page-break-after: always;
+    break-after: page;
+    position: relative;
+    min-height: 271mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .page-body { flex: 1; }
+
+  /* ── Cover Page ── */
+  .cover-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #115e59 58%, #0f766e 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 26px 28px 24px 28px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .cover-badge {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #14b8a6;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.5px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+    flex-shrink: 0;
+  }
+  .cover-kicker {
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #5eead4;
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .cover-title {
+    font-size: 23pt;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.4px;
+    line-height: 1.12;
+  }
+  .cover-sub {
+    font-size: 11pt;
+    color: #e2e8f0;
+    margin: 10px 0 16px 0;
+    max-width: 96%;
+    line-height: 1.45;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .pill {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.24);
+    color: #f8fafc;
+    font-size: 8.2pt;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .pill.accent {
+    background: #14b8a6;
+    border-color: #2dd4bf;
+    color: #0f172a;
+  }
+
+  /* ── Page Header & Footer ── */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0f766e;
+    padding-bottom: 6px;
+    margin-bottom: 13px;
+  }
+  .ph-brand {
+    font-weight: 800;
+    font-size: 9pt;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .ph-dot {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: #0f766e;
+    color: #fff;
+    font-size: 8pt;
+    font-weight: 800;
+    text-align: center;
+    line-height: 18px;
+  }
+  .ph-section {
+    font-size: 8.3pt;
+    font-weight: 600;
+    color: #0f766e;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .page-footer {
+    border-top: 1px solid #cbd5e1;
+    padding-top: 6px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8pt;
+    color: #64748b;
+  }
+
+  /* ── Typography ── */
+  h1 {
+    font-size: 15.5pt;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+  h2 {
+    font-size: 11.2pt;
+    color: #0f766e;
+    margin: 12px 0 6px 0;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 9.8pt;
+    color: #0f172a;
+    margin: 8px 0 4px 0;
+    font-weight: 700;
+  }
+  p { margin: 0 0 7px 0; }
+  ul, ol { margin: 4px 0 8px 0; padding-left: 18px; }
+  li { margin-bottom: 3.5px; }
+  code {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 1px 4px;
+    font-size: 8.4pt;
+    color: #0f172a;
+  }
+  pre {
+    font-family: Consolas, "Cascadia Mono", monospace;
+    background: #0f172a;
+    color: #d1fae5;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 8pt;
+    line-height: 1.45;
+    overflow-x: hidden;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 6px 0 9px 0;
+  }
+
+  /* ── Layout Helpers ── */
+  .two-col {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  .col-text { flex: 1.08; }
+  .col-img  { flex: 0.92; }
+  .col-half { flex: 1; }
+
+  .card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .card.teal {
+    background: #f0fdfa;
+    border-color: #99f6e4;
+  }
+  .callout {
+    border-left: 4px solid #0f766e;
+    background: #f0fdfa;
+    border-radius: 0 8px 8px 0;
+    padding: 8px 11px;
+    margin: 8px 0 10px 0;
+    font-size: 8.9pt;
+  }
+  .callout.warn {
+    border-left-color: #d97706;
+    background: #fffbeb;
+    color: #78350f;
+  }
+  .callout strong { color: #0f172a; }
+  .callout.warn strong { color: #92400e; }
+
+  /* ── Step Boxes ── */
+  .step-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 9px;
+    align-items: flex-start;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 8.8pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .step-content { flex: 1; }
+  .step-title {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+    font-size: 9.7pt;
+  }
+
+  /* ── Screenshots & Figures ── */
+  .figure {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .figure img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+    display: block;
+    margin: 0 auto;
+  }
+  .figcaption {
+    font-size: 7.9pt;
+    color: #475569;
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 6px 0 10px 0;
+    font-size: 8.4pt;
+  }
+  th {
+    background: #0f172a;
+    color: #ffffff;
+    text-align: left;
+    padding: 6px 8px;
+    font-weight: 700;
+    font-size: 8.1pt;
+  }
+  td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 5.5px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+
+  .tag-ok {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 7.5pt;
+    font-weight: 700;
+  }
+  .tag-deep {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #075985;
+    border: 1px solid #7dd3fc;
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 7.5pt;
+    font-weight: 700;
+  }
+
+  /* ── Summary Index Grid on Cover ── */
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .toc-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #0f766e;
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 8.5pt;
+  }
+  .toc-item strong { color: #0f172a; display: block; font-size: 8.8pt; }
+  .toc-item span { color: #475569; font-size: 7.9pt; }
+
+  .svg-wrap {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 8px 0 10px 0;
+  }
+
+  /* ── Compact Table (Page 6) ── */
+  table.compact-table {
+    font-size: 7.4pt;
+    line-height: 1.26;
+    margin: 4px 0 7px 0;
+  }
+  table.compact-table th {
+    padding: 4px 6px;
+    font-size: 7.4pt;
+  }
+  table.compact-table td {
+    padding: 3.4px 6px;
+  }
+  table.compact-table code {
+    font-size: 7.1pt;
+    padding: 0 3px;
+  }
+  table.compact-table .tag-ok,
+  table.compact-table .tag-deep {
+    font-size: 6.9pt;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+
+  /* ── Compact FAQ Table (Page 8) ── */
+  table.faq-table {
+    font-size: 7.9pt;
+    line-height: 1.32;
+    margin: 4px 0 6px 0;
+  }
+  table.faq-table th {
+    padding: 4.5px 7px;
+    font-size: 7.8pt;
+  }
+  table.faq-table td {
+    padding: 4px 7px;
+  }
+  table.faq-table code {
+    font-size: 7.4pt;
+    padding: 0 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PÁGINA 1: PORTADA Y ARQUITECTURA ==================== -->
+<div class="page">
+  <div class="page-body">
+    <div class="cover-banner">
+      <div class="cover-top">
+        <div class="cover-badge">GX</div>
+        <div>
+          <div class="cover-kicker">Manual Oficial de Instalación y Operación · v1.0.0</div>
+          <h1 class="cover-title" style="color:#ffffff;">NWD to IFC Gabotoxic</h1>
+        </div>
+      </div>
+      <div class="cover-sub">
+        Guía completa, ilustrada y paso a paso para instalar y operar el plugin nativo de conversión
+        <strong>Navisworks (.nwd / .nwf / .nwc) → IFC4 / IFC2x3</strong>, optimizado para modelos federados
+        provenientes de software BIM nativo conservando todas sus propiedades y estandarizándolas a buildingSMART IFC.
+      </div>
+      <div class="pill-row">
+        <span class="pill accent">Navisworks 2025 · 2026 · 2027</span>
+        <span class="pill">Manage &amp; Simulate</span>
+        <span class="pill">IFC4 &amp; IFC2x3</span>
+        <span class="pill">Psets Nativos + Pset_*Common</span>
+        <span class="pill">Validador STEP Integrado</span>
+        <span class="pill">Licencia MIT</span>
+      </div>
+    </div>
+
+    <h2 style="margin-top:4px;">¿Qué problema resuelve este plugin?</h2>
+    <p>
+      Autodesk Navisworks no incluye un exportador nativo a formato IFC. Cuando recibes un modelo federado en
+      <code>.nwd</code> generado desde distintas disciplinas y herramientas BIM, <strong>NWD to IFC Gabotoxic</strong>
+      convierte la geometría y la inteligencia del modelo a un archivo <strong>IFC4 válido</strong> sin perder los datos originales:
+    </p>
+
+    <!-- Diagrama SVG 1: Flujo Multi-Software -->
+    <div class="svg-wrap">
+      <svg viewBox="0 0 740 205" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f766e"/>
+          </marker>
+        </defs>
+        <!-- Left column: 7 softwares -->
+        <rect x="6" y="8" width="185" height="189" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+        <rect x="6" y="8" width="185" height="24" rx="10" fill="#0f172a"/>
+        <text x="98" y="24" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">1. SOFTWARES BIM NATIVOS</text>
+        <g font-size="9.2" fill="#1e293b" font-weight="600">
+          <rect x="16" y="39" width="165" height="19" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="24" y="52">• AutoCAD Plant 3D</text>
+          <rect x="16" y="61" width="165" height="19" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="24" y="74">• Autodesk Advance Steel</text>
+          <rect x="16" y="83" width="165" height="19" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="24" y="96">• Tekla Structures</text>
+          <rect x="16" y="105" width="165" height="19" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="24" y="118">• Autodesk Revit</text>
+          <rect x="16" y="127" width="165" height="19" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="24" y="140">• Autodesk Civil 3D</text>
+          <rect x="16" y="149" width="165" height="19" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="24" y="162">• Hexagon Smart 3D (SP3D)</text>
+          <rect x="16" y="171" width="165" height="19" rx="4" fill="#f0fdfa" stroke="#99f6e4"/>
+          <text x="24" y="184">• AVEVA E3D / PDMS</text>
+        </g>
+
+        <!-- Arrow 1 -->
+        <line x1="193" y1="102" x2="225" y2="102" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+        <text x="209" y="94" text-anchor="middle" fill="#0f766e" font-size="8.5" font-weight="700">.NWD</text>
+
+        <!-- Middle column: Navisworks + Gabotoxic -->
+        <rect x="230" y="16" width="248" height="173" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <rect x="230" y="16" width="248" height="28" rx="9" fill="#0f766e"/>
+        <text x="354" y="34" text-anchor="middle" fill="#ffffff" font-size="10.2" font-weight="800">2. NAVISWORKS 2025 / 2026 / 2027</text>
+        <text x="354" y="58" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="800">Plugin: NWD to IFC Gabotoxic</text>
+        <g font-size="8.7" fill="#334155">
+          <rect x="242" y="67" width="224" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="250" y="81" font-weight="600">✔ Auto-detección de software y objeto padre</text>
+          <rect x="242" y="93" width="224" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="250" y="107" font-weight="600">✔ Clasificación IFC4 bilingüe (ES + EN)</text>
+          <rect x="242" y="119" width="224" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="250" y="133" font-weight="600">✔ Limpieza DoubleLength/Level + filtro ruido</text>
+          <rect x="242" y="145" width="224" height="22" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="250" y="159" font-weight="600">✔ Motor streaming + instanciado geométrico</text>
+        </g>
+        <text x="354" y="182" text-anchor="middle" fill="#0f766e" font-size="8" font-weight="700">100 % local · Sin nube · Sin licencias de pago</text>
+
+        <!-- Arrow 2 -->
+        <line x1="480" y1="102" x2="512" y2="102" stroke="#0f766e" stroke-width="2.2" marker-end="url(#arr)"/>
+        <text x="496" y="94" text-anchor="middle" fill="#0f766e" font-size="8.5" font-weight="700">.IFC</text>
+
+        <!-- Right column: Output IFC4 -->
+        <rect x="517" y="12" width="217" height="181" rx="10" fill="#0f172a" stroke="#0f172a"/>
+        <text x="625" y="33" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="800">3. ENTREGABLE IFC4 VÁLIDO</text>
+        <g font-size="8.7" fill="#f1f5f9">
+          <rect x="528" y="43" width="195" height="24" rx="5" fill="#1e293b"/>
+          <text x="536" y="58" font-weight="700" fill="#2dd4bf">Entidades IFC4 reales</text>
+          <rect x="528" y="71" width="195" height="24" rx="5" fill="#1e293b"/>
+          <text x="536" y="86">Pestañas nativas 100 % intactas</text>
+          <rect x="528" y="99" width="195" height="24" rx="5" fill="#1e293b"/>
+          <text x="536" y="114">Pset_*Common oficiales poblados</text>
+          <rect x="528" y="127" width="195" height="24" rx="5" fill="#1e293b"/>
+          <text x="536" y="142">Qto_*BaseQuantities + Niveles</text>
+          <rect x="528" y="155" width="195" height="26" rx="5" fill="#14532d" stroke="#22c55e"/>
+          <text x="625" y="172" text-anchor="middle" font-weight="700" fill="#bbf7d0">✔ Validado STEP (0 errores)</text>
+        </g>
+      </svg>
+      <div class="figcaption">Figura 1 — Flujo completo de conversión multi-software con NWD to IFC Gabotoxic.</div>
+    </div>
+
+    <h2>Contenido de este instructivo</h2>
+    <div class="toc-grid">
+      <div class="toc-item"><strong>1. Instalación paso a paso (Pág. 2)</strong><span>Requisitos, copia del paquete .bundle (2025/2026/2027), desbloqueo y verificación en Navisworks.</span></div>
+      <div class="toc-item"><strong>2. Primera exportación en 5 pasos (Pág. 3)</strong><span>Alcance, formato IFC4, calidad, compresión .ifczip y nombre de archivo dinámico.</span></div>
+      <div class="toc-item"><strong>3. Detección Multi-Software y Pre-flight (Pág. 4)</strong><span>Cómo detectar el software BIM, revisar el mapeo previo y usar Opciones avanzadas.</span></div>
+      <div class="toc-item"><strong>4. Pestaña Datos e Inteligencia IFC (Pág. 5)</strong><span>Psets estándar IFC, filtro de ruido interno, roles semánticos y nivel de lectura de propiedades.</span></div>
+      <div class="toc-item"><strong>5. Guía por software BIM (Pág. 6)</strong><span>Tabla de mapeo para Plant 3D, Advance Steel, Tekla, Revit, Civil 3D, Smart 3D y AVEVA E3D.</span></div>
+      <div class="toc-item"><strong>6. Mapeo, Proyecto y Reporte (Págs. 7–8)</strong><span>Reglas personalizadas, georreferenciación EPSG, perfiles .json y solución de problemas.</span></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic · Manual de Instalación y Uso</span>
+    <span>Página 1 de 8</span>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 2: INSTALACIÓN PASO A PASO ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-brand"><span class="ph-dot">GX</span> NWD to IFC Gabotoxic</div>
+    <div class="ph-section">Sección 1 · Instalación Paso a Paso</div>
+  </div>
+  <div class="page-body">
+    <h1>1. Instalación en Navisworks 2025, 2026 y 2027</h1>
+    <p>
+      El plugin se distribuye como un paquete estándar de Autodesk (<code>NWDToIFCGabotoxic.bundle</code>) que contiene
+      una DLL compilada específicamente para cada versión anual de Navisworks. <strong>No requiere permisos de administrador</strong>
+      y funciona tanto en <strong>Navisworks Manage</strong> como en <strong>Navisworks Simulate</strong> (en español o inglés).
+    </p>
+
+    <div class="card" style="padding:7px 11px; margin-bottom:6px;">
+      <h3 style="margin-top:0; margin-bottom:3px;">Requisitos previos y descarga oficial</h3>
+      <ul style="margin:2px 0 0 0;">
+        <li><strong>Sistema operativo y Navisworks:</strong> Windows 10/11 (64 bits) con <strong>Navisworks Manage o Simulate 2025, 2026 o 2027</strong>.</li>
+        <li><strong>Descarga oficial (GitHub):</strong> <code>https://github.com/aticogabo-oss/nwd-to-ifc-gabotoxic/releases/latest</code> → descarga <code>NWD_to_IFC_Gabotoxic_v1.0.0.zip</code> y descomprímelo.</li>
+        <li><strong>Instalación rápida (1 clic):</strong> cierra Navisworks y haz doble clic en <code>Instalar_NWD_to_IFC_Gabotoxic.bat</code> (copia el paquete y desbloquea las DLL automáticamente). Si prefieres hacerlo manual, sigue los pasos 1 a 5:</li>
+      </ul>
+    </div>
+
+    <div class="step-box" style="margin-bottom:6px;">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">Cierra todas las ventanas de Navisworks</div>
+        <div>Navisworks carga los plugins únicamente al iniciar. Si lo tienes abierto, ciérralo antes de copiar la carpeta.</div>
+      </div>
+    </div>
+
+    <div class="step-box" style="margin-bottom:6px;">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">Abre la carpeta de plugins de Autodesk de tu usuario</div>
+        <div>Presiona las teclas <code>Win + R</code>, pega la siguiente ruta y pulsa <strong>Enter</strong> (si la carpeta <code>ApplicationPlugins</code> no existe, créala):</div>
+        <pre style="padding:7px 10px; margin:4px 0 5px 0;">%APPDATA%\Autodesk\ApplicationPlugins</pre>
+      </div>
+    </div>
+
+    <div class="step-box" style="margin-bottom:6px;">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">Copia la carpeta <code>NWDToIFCGabotoxic.bundle</code> dentro de <code>ApplicationPlugins</code></div>
+        <div>Al finalizar, tu estructura de carpetas debe quedar exactamente como se muestra en la Figura 2. Navisworks leerá <code>PackageContents.xml</code> y cargará automáticamente la DLL de tu año.</div>
+      </div>
+    </div>
+
+    <!-- Diagrama SVG 2: Árbol de instalación -->
+    <div class="svg-wrap" style="padding:6px; margin:4px 0 6px 0;">
+      <svg viewBox="0 0 740 160" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="4" width="724" height="152" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+        <rect x="8" y="4" width="724" height="25" rx="8" fill="#0f172a"/>
+        <text x="20" y="20" fill="#5eead4" font-family="Consolas, monospace" font-size="9.5" font-weight="700">C:\Users\&lt;TuUsuario&gt;\AppData\Roaming\Autodesk\ApplicationPlugins\NWDToIFCGabotoxic.bundle\</text>
+
+        <!-- PackageContents.xml -->
+        <rect x="24" y="38" width="210" height="23" rx="5" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.3"/>
+        <text x="34" y="53" font-family="Consolas, monospace" font-size="9" font-weight="700" fill="#0f172a">PackageContents.xml</text>
+        <text x="245" y="53" font-size="8.6" fill="#475569">← Manifiesto que registra automáticamente Navisworks 2025, 2026 y 2027</text>
+
+        <!-- 3 year columns -->
+        <g transform="translate(24,72)">
+          <rect x="0" y="0" width="220" height="72" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="0" y="0" width="220" height="20" rx="7" fill="#334155"/>
+          <text x="10" y="14" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#ffffff">2025\  (API v22 · Nw22)</text>
+          <text x="10" y="35" font-family="Consolas, monospace" font-size="8.2" fill="#0f172a">├── NwdToIfcGabotoxic.dll</text>
+          <text x="10" y="49" font-family="Consolas, monospace" font-size="8.2" fill="#475569">├── en-US\ &amp; es-ES\ (Cinta XAML)</text>
+          <text x="10" y="63" font-family="Consolas, monospace" font-size="8.2" fill="#475569">└── Resources\ (Íconos PNG)</text>
+        </g>
+        <g transform="translate(260,72)">
+          <rect x="0" y="0" width="220" height="72" rx="7" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.6"/>
+          <rect x="0" y="0" width="220" height="20" rx="7" fill="#0f766e"/>
+          <text x="10" y="14" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#ffffff">2026\  (API v23 · Nw23)</text>
+          <text x="10" y="35" font-family="Consolas, monospace" font-size="8.2" fill="#0f172a" font-weight="700">├── NwdToIfcGabotoxic.dll</text>
+          <text x="10" y="49" font-family="Consolas, monospace" font-size="8.2" fill="#334155">├── en-US\ &amp; es-ES\ (Cinta XAML)</text>
+          <text x="10" y="63" font-family="Consolas, monospace" font-size="8.2" fill="#334155">└── Resources\ (Íconos PNG)</text>
+        </g>
+        <g transform="translate(496,72)">
+          <rect x="0" y="0" width="220" height="72" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+          <rect x="0" y="0" width="220" height="20" rx="7" fill="#334155"/>
+          <text x="10" y="14" font-family="Consolas, monospace" font-size="8.8" font-weight="700" fill="#ffffff">2027\  (API v24 · Nw24)</text>
+          <text x="10" y="35" font-family="Consolas, monospace" font-size="8.2" fill="#0f172a">├── NwdToIfcGabotoxic.dll</text>
+          <text x="10" y="49" font-family="Consolas, monospace" font-size="8.2" fill="#475569">├── en-US\ &amp; es-ES\ (Cinta XAML)</text>
+          <text x="10" y="63" font-family="Consolas, monospace" font-size="8.2" fill="#475569">└── Resources\ (Íconos PNG)</text>
+        </g>
+      </svg>
+      <div class="figcaption" style="margin-top:3px;">Figura 2 — Estructura correcta del paquete instalado en %APPDATA%\Autodesk\ApplicationPlugins\.</div>
+    </div>
+
+    <div class="step-box" style="margin-bottom:6px;">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">Si copiaste el paquete desde un archivo .ZIP descargado de internet, desbloquea las DLL</div>
+        <div>Windows marca los archivos bajados de la web y Navisworks puede mostrar el error <code>PLUGIN_LOAD_02</code>. Ejecuta este comando una sola vez en PowerShell para desbloquearlo:</div>
+        <pre style="font-size:7.35pt; padding:7px 10px; margin:4px 0 5px 0;">Get-ChildItem "$env:APPDATA\Autodesk\ApplicationPlugins\NWDToIFCGabotoxic.bundle" -Recurse -File | Unblock-File</pre>
+      </div>
+    </div>
+
+    <div class="step-box" style="margin-bottom:5px;">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">Abre Navisworks Manage/Simulate y verifica la pestaña en la cinta superior</div>
+        <div>Al iniciar Navisworks verás la pestaña <strong>NWD to IFC Gabotoxic</strong> en la cinta de opciones, con los botones <strong>Exportar a IFC</strong> y <strong>Acerca de</strong> (Figura 3).</div>
+      </div>
+    </div>
+
+    <!-- Diagrama SVG 3: Cinta de Navisworks -->
+    <div class="svg-wrap" style="padding:6px; margin:4px 0 4px 0;">
+      <svg viewBox="0 0 740 108" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Ribbon tabs bar -->
+        <rect x="4" y="2" width="732" height="104" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <rect x="4" y="2" width="732" height="24" rx="6" fill="#e2e8f0"/>
+        <g font-size="8.8" fill="#475569" font-weight="600">
+          <text x="18" y="18">Inicio</text>
+          <text x="64" y="18">Punto de vista</text>
+          <text x="148" y="18">Revisar</text>
+          <text x="202" y="18">Animación</text>
+          <text x="268" y="18">Vista</text>
+          <text x="312" y="18">Salida</text>
+        </g>
+        <!-- Active Gabotoxic Tab -->
+        <path d="M 358 26 L 358 6 Q 358 3 362 3 L 512 3 Q 516 3 516 6 L 516 26 Z" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+        <text x="437" y="18" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">NWD to IFC Gabotoxic</text>
+        <!-- Ribbon Panel Body -->
+        <rect x="5" y="26" width="730" height="79" fill="#ffffff"/>
+        <!-- Button 1: Exportar a IFC -->
+        <rect x="18" y="32" width="90" height="58" rx="6" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.4"/>
+        <rect x="47" y="38" width="32" height="32" rx="7" fill="#0f766e"/>
+        <text x="63" y="58" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">IFC</text>
+        <text x="63" y="83" text-anchor="middle" fill="#0f172a" font-size="8.5" font-weight="700">Exportar a IFC</text>
+        <!-- Button 2: Acerca de -->
+        <rect x="116" y="32" width="74" height="58" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+        <rect x="137" y="38" width="32" height="32" rx="7" fill="#1e293b"/>
+        <text x="153" y="58" text-anchor="middle" fill="#2dd4bf" font-size="11.5" font-weight="800">GX</text>
+        <text x="153" y="83" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="600">Acerca de</text>
+        <!-- Panel label -->
+        <line x1="198" y1="32" x2="198" y2="98" stroke="#e2e8f0" stroke-width="1.2"/>
+        <text x="104" y="101" text-anchor="middle" fill="#64748b" font-size="7.8" font-weight="600">Exportación IFC</text>
+        <!-- Callout annotations -->
+        <rect x="218" y="36" width="504" height="56" rx="7" fill="#f8fafc" stroke="#cbd5e1"/>
+        <text x="230" y="53" font-size="8.8" fill="#0f172a" font-weight="700">1. Haz clic en «Exportar a IFC» para abrir o cerrar el panel acoplable.</text>
+        <text x="230" y="69" font-size="8.5" fill="#475569">2. Puedes acoplar el panel al lado derecho o izquierdo de Navisworks o dejarlo flotante.</text>
+        <text x="230" y="84" font-size="8.5" fill="#475569">3. Para desinstalar: cierra Navisworks y elimina la carpeta NWDToIFCGabotoxic.bundle.</text>
+      </svg>
+      <div class="figcaption" style="margin-top:3px;">Figura 3 — Ubicación de la pestaña NWD to IFC Gabotoxic y sus comandos en la cinta de Navisworks.</div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic · Sección 1: Instalación</span>
+    <span>Página 2 de 8</span>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 3: INICIO RÁPIDO (PESTAÑA EXPORTAR - PARTE 1) ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-brand"><span class="ph-dot">GX</span> NWD to IFC Gabotoxic</div>
+    <div class="ph-section">Sección 2 · Primera Exportación (Pestaña Exportar)</div>
+  </div>
+  <div class="page-body">
+    <h1>2. Cómo exportar un .NWD a IFC paso a paso</h1>
+    <p>
+      El panel está diseñado para que puedas obtener un <strong>IFC4 limpio y bien clasificado</strong> desde el primer clic,
+      siguiendo los 5 bloques numerados de la pestaña <strong>Exportar</strong>.
+    </p>
+
+    <div class="two-col">
+      <div class="col-text">
+        <div class="callout warn" style="margin-top:0;">
+          <strong>Antes de modelos grandes:</strong> ve a <code>Inicio → DataTools</code> en Navisworks y desactiva vínculos externos a bases de datos. Si quedan activos, Navisworks consulta la BD por cada elemento y multiplica el tiempo de exportación.
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <div class="step-title">Qué exportar (Alcance)</div>
+            <div>Elige qué porción del archivo <code>.nwd</code> se convertirá a IFC:</div>
+            <ul>
+              <li><strong>Todo el modelo (visible):</strong> exporta todo lo visible. <em>Tip:</em> oculta primero topografías masivas (&gt;2M triángulos) o líneas 2D innecesarias en el Árbol de selección.</li>
+              <li><strong>Selección actual:</strong> exporta solo los elementos seleccionados. Ideal para pruebas rápidas por equipo o disciplina.</li>
+              <li><strong>Caja de sección activa:</strong> exporta únicamente lo que cae dentro del <em>Section Box</em>.</li>
+              <li><strong>Set guardado / Search set:</strong> exporta un conjunto guardado específico.</li>
+              <li><strong>Múltiples sets (lote / batch):</strong> genera <strong>un archivo IFC separado</strong> por cada set marcado (por ejemplo, uno por especialidad o área).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <div class="step-title">Formato IFC</div>
+            <ul>
+              <li><strong>Esquema:</strong> deja <code>IFC4</code> (recomendado). Solo usa <code>IFC2x3</code> si un software antiguo lo exige, ya que IFC2x3 carece de muchas clases industriales/estructurales y degrada elementos a proxy.</li>
+              <li><strong>Unidades:</strong> <code>Auto (del modelo)</code> detecta automáticamente las unidades del NWD (metros, milímetros, pies, etc.).</li>
+              <li><strong>Calidad:</strong> <code>Equilibrado</code> es el punto óptimo entre precisión geométrica y tamaño de archivo.</li>
+              <li><strong>Escribir .ifczip:</strong> desactivado por defecto para obtener un <code>.ifc</code> directo. Actívalo si necesitas reducir el tamaño entre 6× y 12× para enviar por correo o subir a plataformas (Revit, Solibri, Bonsai, Navisworks y ACC abren <code>.ifczip</code> sin descomprimir).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <div class="step-title">Nombre de archivo</div>
+            <div>Combina etiquetas dinámicas (<code>Archivo modelo</code>, <code>Esquema</code>, <code>Fecha</code>, <code>Set</code>) con texto propio. Puedes arrastrar las etiquetas para reordenarlas o pulsar <code>+ Token</code> para agregar más.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-img">
+        <div class="figure">
+          <img src="images/01-exportar-top.png" alt="Pestaña Exportar — Pasos 1 a 3" style="max-height: 205mm;" />
+          <div class="figcaption">Figura 4 — Pestaña Exportar: pasos 1 (Alcance), 2 (Formato IFC) y 3 (Nombre de archivo).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic · Sección 2: Pestaña Exportar</span>
+    <span>Página 3 de 8</span>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 4: DETECCIÓN MULTI-SOFTWARE Y PRE-FLIGHT ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-brand"><span class="ph-dot">GX</span> NWD to IFC Gabotoxic</div>
+    <div class="ph-section">Sección 3 · Detección Multi-Software y Opciones Avanzadas</div>
+  </div>
+  <div class="page-body">
+    <h1>3. Detección multi-software, Pre-flight y rendimiento</h1>
+
+    <div class="two-col">
+      <div class="col-text">
+        <div class="step-box">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <div class="step-title">Detección multi-software (Recomendado antes de exportar)</div>
+            <div>Pulsa <strong>Detectar y configurar</strong>. En pocos segundos el plugin analiza el modelo sin escribir nada en disco y realiza 4 acciones automáticas:</div>
+            <ol>
+              <li><strong>Identifica el software BIM de origen</strong> (por ejemplo: <em>Autodesk Revit · Autodesk Civil 3D</em>, <em>Plant 3D</em>, <em>Smart 3D</em>, <em>AVEVA E3D</em>, <em>Advance Steel</em> o <em>Tekla</em>).</li>
+              <li><strong>Ajusta la profundidad de lectura:</strong> si detecta modelos de planta industrial (Plant 3D, Smart 3D o AVEVA E3D), activa automáticamente <em>Geometría + todos los padres</em> para no perder atributos superiores.</li>
+              <li><strong>Escanea las pestañas útiles de propiedades</strong> filtrando el ruido interno de Navisworks y completa los <strong>Roles semánticos</strong> vacíos (Tipo, Nivel, Material, Clasificación).</li>
+              <li><strong>Muestra en consola</strong> cuántos elementos se clasifican a entidades IFC4 reales vs. <code>IfcBuildingElementProxy</code>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <div class="step-title">Revisión previa (Pre-flight)</div>
+            <div>Muestra tarjetas verdes/ámbar de diagnóstico antes de exportar: esquema, unidades, estado de Psets estándar, filtro de ruido y avisos de orígenes federados. Pulsa <strong>Ver detalles</strong> si quieres ver el desglose completo por clase IFC antes de pulsar <strong>Exportar IFC</strong>.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;">Opciones avanzadas (al final de la pestaña Exportar)</h3>
+          <ul style="margin-bottom:0;">
+            <li><strong>Instanciar geometría repetida (ON):</strong> guarda una sola vez cada perno, brida, válvula o pieza repetida mediante <code>IfcMappedItem</code>. Reduce drásticamente el tamaño del archivo.</li>
+            <li><strong>Fusionar elementos multiparte (ON):</strong> une elementos complejos de &gt;16 fragmentos en una sola forma limpia.</li>
+            <li><strong>Omitir propiedades vacías (ON):</strong> evita generar entidades vacías y mejora la deduplicación de Psets.</li>
+            <li><strong>Omitir geometría menor a X mm (OFF):</strong> útil en plantas industriales si deseas excluir arandelas o pernería diminuta (&lt;5 mm).</li>
+            <li><strong>Simplificar mallas (OFF):</strong> reduce triángulos en superficies planas/topográficas pesadas manteniendo una tolerancia en mm (ej. 10 mm).</li>
+            <li><strong>Dividir archivos mayores a X MB (OFF):</strong> parte modelos gigantes en <code>modelo_001.ifc</code>, <code>modelo_002.ifc</code>… compartiendo el mismo origen.</li>
+            <li><strong>Validar al terminar (ON):</strong> ejecuta el validador STEP/IFC4 integrado para confirmar <code>0 errores</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-img">
+        <div class="figure">
+          <img src="images/02-exportar-smart-preflight.png" alt="Detección multi-software y Pre-flight" style="max-height: 205mm;" />
+          <div class="figcaption">Figura 5 — Bloque 4 (Detección multi-software) y Bloque 5 (Revisión previa Pre-flight).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic · Sección 3: Detección Multi-Software y Pre-flight</span>
+    <span>Página 4 de 8</span>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 5: PESTAÑA DATOS ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-brand"><span class="ph-dot">GX</span> NWD to IFC Gabotoxic</div>
+    <div class="ph-section">Sección 4 · Propiedades y Psets Estándar IFC (Pestaña Datos)</div>
+  </div>
+  <div class="page-body">
+    <h1>4. Pestaña Datos: conservar nativo + estandarizar IFC</h1>
+    <p>
+      Aquí controlas toda la inteligencia de propiedades de <strong>NWD to IFC Gabotoxic</strong>. Por defecto viene preconfigurada
+      para que todas tus propiedades aparezcan limpias y conforme al estándar buildingSMART IFC4.
+    </p>
+
+    <div class="two-col">
+      <div class="col-text">
+        <div class="card teal">
+          <h3 style="margin-top:0; color:#0f766e;">Interruptores clave de Gabotoxic</h3>
+          <ul style="margin-bottom:0;">
+            <li><strong>Propiedades (Property Sets):</strong> exporta todas las pestañas nativas marcadas en la lista inferior.</li>
+            <li><strong>Enriquecer con Psets estándar IFC (ACTIVO):</strong> mantiene intactas tus pestañas originales (<em>Element, Plant 3D, Advance Steel, Tekla, SP3D, PDMS, Corridor</em>) y <strong>simultáneamente crea y rellena los Psets oficiales</strong> (<code>Pset_WallCommon</code>, <code>Pset_SlabCommon</code>, <code>Pset_BeamCommon</code>, <code>Pset_PipeSegmentTypeCommon</code>, <code>Pset_ValveTypeCommon</code>, <code>Pset_CivilElementCommon</code>, etc.).</li>
+            <li><strong>Filtrar ruido interno de Navisworks (ACTIVO):</strong> excluye pestañas técnicas que solo inflan el IFC (<code>Material RGB</code>, <code>Material de Autodesk</code>, <code>Transformar</code>, <code>Geometría</code>, <code>TimeLiner</code>, <code>Identidad</code>) y limpia valores como <code>DoubleLength:0.25</code> → <code>0.25 (IFCREAL)</code> y <code>Level "Piso 1", #339</code> → <code>Piso 1</code>.</li>
+            <li><strong>Cantidades base (Qto_*):</strong> calcula volumen, área, largo, ancho y alto en los conjuntos estándar <code>Qto_*BaseQuantities</code>.</li>
+            <li><strong>Auto-clasificar multi-software (ACTIVO):</strong> clasifica automáticamente los 7 softwares BIM y registra el origen en el Pset <code>Gabotoxic_Clasificacion</code>.</li>
+          </ul>
+        </div>
+
+        <h2 style="margin-top:8px;">¿Qué opción elegir en «Leer propiedades desde»?</h2>
+        <table>
+          <thead>
+            <tr><th>Opción</th><th>Cuándo usarla</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Solo geometría (hoja)</strong></td>
+              <td>Solo si buscas un archivo mínimo sin datos del objeto padre. <em>No recomendado para BIM.</em></td>
+            </tr>
+            <tr>
+              <td><strong>Geometría + objeto padre</strong> <span class="tag-ok">Recomendado</span></td>
+              <td>Ideal para <strong>Revit, Advance Steel, Tekla y Civil 3D</strong>, donde las propiedades BIM están en el elemento compuesto inmediatamente superior a los sólidos.</td>
+            </tr>
+            <tr>
+              <td><strong>Geometría + todos los padres</strong> <span class="tag-deep">Planta 3D</span></td>
+              <td>Imprescindible para <strong>Smart 3D (SP3D), AVEVA E3D / PDMS y Plant 3D</strong>, donde la línea, spec, diámetro o equipo están 2 a 6 niveles arriba de las primitivas.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout" style="margin-bottom:0;">
+          <strong>Property sets, Roles semánticos y Mapeo de parámetros:</strong> en la parte inferior de la pestaña <em>Datos</em> puedes marcar/desmarcar pestañas puntuales, ajustar qué propiedad alimenta <code>Type</code>, <code>Level</code>, <code>Material</code> o <code>Classification</code>, y crear reglas adicionales (o importarlas desde Excel/CSV) para copiar cualquier parámetro propio a un Pset estándar sin borrar el original.
+        </div>
+      </div>
+
+      <div class="col-img">
+        <div class="figure">
+          <img src="images/03-datos-gabotoxic.png" alt="Pestaña Datos — Inteligencia IFC Gabotoxic" style="max-height: 205mm;" />
+          <div class="figcaption">Figura 6 — Pestaña Datos: switches exclusivos de Gabotoxic, nivel de lectura y lista de Property Sets.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic · Sección 4: Pestaña Datos</span>
+    <span>Página 5 de 8</span>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 6: TABLA MAESTRA MULTI-SOFTWARE ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-brand"><span class="ph-dot">GX</span> NWD to IFC Gabotoxic</div>
+    <div class="ph-section">Sección 5 · Referencia Multi-Software BIM</div>
+  </div>
+  <div class="page-body">
+    <h1 style="margin-bottom:5px;">5. Referencia automática para los 7 softwares BIM</h1>
+    <p style="margin-bottom:5px; font-size:9pt;">
+      El motor <code>AuthoringEngine</code> de <strong>NWD to IFC Gabotoxic</strong> reconoce automáticamente la firma interna de cada
+      software aunque vengan federados dentro del mismo archivo <code>.nwd</code>:
+    </p>
+
+    <table class="compact-table">
+      <thead>
+        <tr>
+          <th style="width:15%;">Software BIM</th>
+          <th style="width:27%;">Pestañas y atributos clave detectados</th>
+          <th style="width:26%;">Entidades IFC4 generadas</th>
+          <th style="width:19%;">Pset_*Common poblado</th>
+          <th style="width:13%;">Nivel lectura</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AutoCAD Plant 3D</strong></td>
+          <td><code>Plant 3D</code> / <code>AutoCAD</code>: <code>PnPClassName</code>, <code>PartCategory</code>, <code>LineNumberTag</code>, <code>Spec</code>, <code>NominalDiameter</code>, <code>Tag</code></td>
+          <td><code>IfcPipeSegment</code>, <code>IfcPipeFitting</code>, <code>IfcValve</code>, <code>IfcPump</code>, <code>IfcTank</code>, <code>IfcHeatExchanger</code>, <code>IfcBeam</code></td>
+          <td><code>Pset_PipeSegmentTypeCommon</code>, <code>Pset_ValveTypeCommon</code>, <code>Pset_PumpTypeCommon</code></td>
+          <td><span class="tag-deep">Todos los padres</span></td>
+        </tr>
+        <tr>
+          <td><strong>Advance Steel</strong></td>
+          <td><code>Advance Steel</code>: <code>Object Type</code>, <code>Model Role</code>, <code>Section Name</code>, <code>Assembly Mark</code>, <code>Material</code>, <code>Coating</code></td>
+          <td><code>IfcBeam</code>, <code>IfcColumn</code>, <code>IfcMember</code>, <code>IfcPlate</code>, <code>IfcMechanicalFastener</code>, <code>IfcSlab</code>, <code>IfcStair</code>, <code>IfcRailing</code></td>
+          <td><code>Pset_BeamCommon</code>, <code>Pset_ColumnCommon</code>, <code>Pset_PlateCommon</code>, <code>Pset_MechanicalFastenerBolt</code></td>
+          <td><span class="tag-ok">Objeto padre</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tekla Structures</strong></td>
+          <td><code>Tekla</code> / <code>Part</code>: <code>Profile</code>, <code>Name</code>, <code>Type</code>, <code>Class</code>, <code>Material</code>, <code>Phase</code>, <code>Assembly</code></td>
+          <td><code>IfcColumn</code>, <code>IfcBeam</code>, <code>IfcMember</code>, <code>IfcPlate</code>, <code>IfcFooting</code>, <code>IfcPile</code>, <code>IfcReinforcingBar</code>, <code>IfcMechanicalFastener</code></td>
+          <td><code>Pset_BeamCommon</code>, <code>Pset_ColumnCommon</code>, <code>Pset_FootingCommon</code>, <code>Pset_PlateCommon</code></td>
+          <td><span class="tag-ok">Objeto padre</span></td>
+        </tr>
+        <tr>
+          <td><strong>Autodesk Revit</strong></td>
+          <td><code>Element</code> / <code>Type</code> / <code>Revit Material</code> / <code>Custom</code>: <code>Category</code> (ES y EN), <code>Family</code>, <code>Level</code>, <code>Structural Material</code></td>
+          <td><code>IfcWall</code>, <code>IfcSlab</code>, <code>IfcBeam</code>, <code>IfcColumn</code>, <code>IfcFooting</code>, <code>IfcDoor</code>, <code>IfcWindow</code>, <code>IfcPipeSegment</code>, <code>IfcDuctSegment</code>, etc.</td>
+          <td><code>Pset_WallCommon</code>, <code>Pset_SlabCommon</code>, <code>Pset_BeamCommon</code>, <code>Pset_DoorCommon</code>, etc.</td>
+          <td><span class="tag-ok">Objeto padre</span></td>
+        </tr>
+        <tr>
+          <td><strong>Autodesk Civil 3D</strong></td>
+          <td><code>Corridor Identity</code> / <code>Model</code> / <code>Shape</code> (<code>AecDbPropertySet</code>), redes de tuberías y capas <code>C-TINN*</code> / <code>C-TOPO*</code></td>
+          <td><code>IfcCivilElement</code> (corredores/canales), <code>IfcGeographicElement</code> (terreno), <code>IfcPipeSegment</code>, <code>IfcDistributionChamberElement</code></td>
+          <td><code>Pset_CivilElementCommon</code>, <code>Pset_DistributionChamberElementTypeManhole</code></td>
+          <td><span class="tag-ok">Objeto padre</span></td>
+        </tr>
+        <tr>
+          <td><strong>Smart 3D (SP3D)</strong></td>
+          <td><code>SmartPlant 3D</code> / <code>SP3D</code>: <code>Part Class</code>, <code>Component Type</code>, <code>Piping Commodity</code>, <code>NPD</code>, <code>Spec</code>, <code>System Path</code></td>
+          <td><code>IfcPipeSegment</code>, <code>IfcPipeFitting</code>, <code>IfcValve</code>, <code>IfcPump</code>, <code>IfcTank</code>, <code>IfcCableCarrierSegment</code>, <code>IfcBeam</code>, <code>IfcColumn</code></td>
+          <td><code>Pset_PipeSegmentTypeCommon</code>, <code>Pset_ValveTypeCommon</code>, <code>Pset_CableCarrierSegmentTypeCommon</code></td>
+          <td><span class="tag-deep">Todos los padres</span></td>
+        </tr>
+        <tr>
+          <td><strong>AVEVA E3D / PDMS</strong></td>
+          <td><code>PDMS</code> / <code>AVEVA</code> / <code>E3D</code>: códigos <code>Type</code> (<code>PIPE</code>, <code>ELBO</code>, <code>VALV</code>, <code>TEE</code>, <code>FLAN</code>, <code>EQUI</code>, <code>SCTN</code>, <code>PANE</code>, <code>CWAY</code>), <code>Bore</code>, <code>Matref</code>, <code>Zone</code></td>
+          <td><code>IfcPipeSegment</code>, <code>IfcPipeFitting</code>, <code>IfcValve</code>, <code>IfcUnitaryEquipment</code>, <code>IfcBeam</code>, <code>IfcPlate</code>, <code>IfcCableCarrierSegment</code></td>
+          <td><code>Pset_PipeSegmentTypeCommon</code>, <code>Pset_PipeFittingTypeCommon</code>, <code>Pset_ValveTypeCommon</code></td>
+          <td><span class="tag-deep">Todos los padres</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 style="margin:7px 0 4px 0;">Cómo se visualizan tus propiedades dentro de un visor IFC</h2>
+    <p style="margin-bottom:5px; font-size:8.9pt;">
+      Al abrir el <code>.ifc</code> generado en <strong>BIMcollab Zoom, Solibri, Bonsai (BlenderBIM), Trimble Connect, Revit o Autodesk Construction Cloud</strong>,
+      cada elemento muestra tanto sus datos nativos originales como los conjuntos estándar IFC4 limpios:
+    </p>
+
+    <!-- Diagrama SVG 4: Comparativa Antes vs Gabotoxic en visor IFC -->
+    <div class="svg-wrap" style="padding:7px; margin:4px 0 4px 0;">
+      <svg viewBox="0 0 740 156" width="100%" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left: Exportador genérico -->
+        <rect x="6" y="4" width="335" height="148" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+        <rect x="6" y="4" width="335" height="23" rx="8" fill="#991b1b"/>
+        <text x="173" y="19" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="700">✖ Exportador básico / sin optimizar</text>
+        <g font-family="Consolas, monospace" font-size="8.1" fill="#7f1d1d">
+          <text x="18" y="42" font-weight="700">Entidad: IfcBuildingElementProxy (sin clasificar)</text>
+          <text x="18" y="58">▸ Element</text>
+          <text x="28" y="72">Area = "DoubleArea:537.395"  (texto inválido)</text>
+          <text x="28" y="85">Thickness = "DoubleLength:0.25"</text>
+          <text x="28" y="99">Level = 'Level "N.I.C FUNDACION", #339'</text>
+          <text x="18" y="114">▸ Material (LcOaMaterial): Ambiente.Rojo = 0.4...</text>
+          <text x="18" y="128">▸ Transformar: Escala.X = 0.3048... (ruido)</text>
+          <text x="18" y="143" font-weight="700">✖ Sin Pset_SlabCommon ni Qto_SlabBaseQuantities</text>
+        </g>
+
+        <!-- Right: NWD to IFC Gabotoxic -->
+        <rect x="355" y="4" width="379" height="148" rx="8" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.5"/>
+        <rect x="355" y="4" width="379" height="23" rx="8" fill="#0f766e"/>
+        <text x="544" y="19" text-anchor="middle" fill="#ffffff" font-size="9.2" font-weight="800">✔ Resultado con NWD to IFC Gabotoxic (IFC4)</text>
+        <g font-family="Consolas, monospace" font-size="8.1" fill="#0f172a">
+          <text x="367" y="42" font-weight="700" fill="#0f766e">Entidad: IFCSLAB (.FLOOR.) · Nivel: N.I.C FUNDACION</text>
+          <text x="367" y="57" font-weight="700">▸ Pset_SlabCommon (estándar buildingSMART)</text>
+          <text x="377" y="70">Reference = 'm3-Losa 250' · Status = 'NEW' · LoadBearing = .T.</text>
+          <text x="367" y="86" font-weight="700">▸ Element (pestaña nativa intacta y limpia)</text>
+          <text x="377" y="99">Area = 537.40 (IFCREAL) · Thickness = 0.25 (IFCREAL)</text>
+          <text x="367" y="114" font-weight="700">▸ Qto_SlabBaseQuantities</text>
+          <text x="377" y="127">NetVolume = 134.35 m³ · NetSurfaceArea = 1108.58 m²</text>
+          <text x="367" y="143" font-weight="700" fill="#166534">▸ Gabotoxic_Clasificacion: Autodesk Revit (Categoría Revit)</text>
+        </g>
+      </svg>
+      <div class="figcaption" style="margin-top:4px;">Figura 7 — Comparación real de propiedades verificadas sobre el modelo LA TAPADA.nwd.</div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic · Sección 5: Referencia Multi-Software BIM</span>
+    <span>Página 6 de 8</span>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 7: MAPEO, PROYECTO Y PERFILES ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-brand"><span class="ph-dot">GX</span> NWD to IFC Gabotoxic</div>
+    <div class="ph-section">Sección 6 · Personalización (Mapeo, Proyecto y Perfiles)</div>
+  </div>
+  <div class="page-body">
+    <h1>6. Pestañas Mapeo y Proyecto (Reglas y Coordenadas)</h1>
+    <p>
+      Si un proyecto requiere reglas corporativas estrictas (por ejemplo, clasificación Uniclass/OmniClass, agrupación por
+      <code>IfcSystem</code> o georreferenciación UTM en IFC4), utiliza las pestañas <strong>Mapeo</strong> y <strong>Proyecto</strong>.
+    </p>
+
+    <div class="two-col" style="margin-bottom:8px;">
+      <div class="col-half">
+        <div class="figure" style="margin-bottom:6px;">
+          <img src="images/04-mapeo.png" alt="Pestaña Mapeo" style="max-height: 118mm;" />
+          <div class="figcaption">Figura 8 — Pestaña Mapeo: reglas por Set y por valor de propiedad.</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3 style="margin-top:0;">Cómo usar la pestaña Mapeo</h3>
+          <ul style="margin-bottom:0; font-size:8.6pt;">
+            <li><strong>Reglas por Set:</strong> asigna cualquier <em>Selection Set</em> o <em>Search Set</em> de Navisworks a una clase IFC4 exacta (más su <code>PredefinedType</code> y código de clasificación). La regla superior tiene prioridad si un elemento está en dos sets.</li>
+            <li><strong>Reglas por valor de propiedad:</strong> crea reglas tipo <code>SI [Pestaña / Propiedad] contiene [Valor] → ENTONCES [Clase IFC]</code> sin tener que crear Search Sets en Navisworks.</li>
+            <li><strong>Grupos IFC:</strong> en la parte inferior puedes exportar los sets mapeados como <code>IfcSystem</code> (tuberías/MEP), <code>IfcZone</code> (áreas) o <code>IfcGroup</code>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-half">
+        <div class="figure" style="margin-bottom:6px;">
+          <img src="images/05-proyecto.png" alt="Pestaña Proyecto" style="max-height: 118mm;" />
+          <div class="figcaption">Figura 9 — Pestaña Proyecto: estructura espacial, punto base y georreferenciación.</div>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h3 style="margin-top:0;">Cómo usar la pestaña Proyecto</h3>
+          <ul style="margin-bottom:0; font-size:8.6pt;">
+            <li><strong>Estructura espacial:</strong> define el nombre de <code>IfcProject</code>, <code>IfcSite</code>, <code>IfcBuilding</code> y el nivel por defecto. Si dejas <em>Project name</em> vacío, usará el nombre del archivo NWD.</li>
+            <li><strong>Punto base:</strong> mantén <em>Origen de geometría (recomendado)</em> para evitar pérdida de precisión en modelos con coordenadas UTM grandes (el desplazamiento queda guardado en el placement del sitio).</li>
+            <li><strong>Georreferenciación (IFC4):</strong> si tu cliente exige CRS real, ingresa el código EPSG (ej. <code>EPSG:32719</code>) y las coordenadas de reconocimiento para escribir <code>IfcMapConversion</code> + <code>IfcProjectedCRS</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:8px;">
+      <strong>Guardar y reutilizar Perfiles (.json):</strong> usa los botones de la barra superior derecha del panel (<strong>Guardar perfil</strong> / <strong>Cargar perfil</strong>) para almacenar tu configuración completa (reglas, roles, CRS, nombres y opciones) en archivos como <code>Perfil_Plant3D.json</code>, <code>Perfil_AdvanceSteel.json</code> o <code>Perfil_Civil3D.json</code> y compartirlos con todo tu equipo.
+    </div>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic · Sección 6: Mapeo, Proyecto y Perfiles</span>
+    <span>Página 7 de 8</span>
+  </div>
+</div>
+
+<!-- ==================== PÁGINA 8: REPORTE, VALIDACIÓN Y SOLUCIÓN DE PROBLEMAS ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="ph-brand"><span class="ph-dot">GX</span> NWD to IFC Gabotoxic</div>
+    <div class="ph-section">Sección 7 · Reporte, Validación y Solución de Problemas</div>
+  </div>
+  <div class="page-body">
+    <h1 style="margin-bottom:6px;">7. Reporte, validación y solución de problemas</h1>
+
+    <div class="two-col" style="margin-bottom:6px;">
+      <div class="col-text" style="font-size:9pt;">
+        <p style="margin-bottom:5px;">
+          Al terminar la exportación, el plugin cambia automáticamente a la pestaña <strong>Reporte</strong> y ejecuta el
+          <strong>Validador STEP/IFC4</strong> integrado. Revisa siempre estos 4 indicadores:
+        </p>
+        <ul style="margin:3px 0 6px 0;">
+          <li><strong>Validador:</strong> debe indicar <code>0 errores (STEP/IFC4 válido)</code>. Garantiza que no existan referencias rotas, GlobalIds duplicados ni enumeraciones inválidas.</li>
+          <li><strong>Psets:</strong> muestra cuántos conjuntos únicos se escribieron vs. referencias compartidas (deduplicación automática).</li>
+          <li><strong>Estructura:</strong> confirma cuántos <code>IfcBuildingStorey</code>, <code>IfcElementType</code> e <code>IfcMaterial</code> se generaron.</li>
+          <li><strong>Entidades IFC4 generadas:</strong> desglosa exactamente cuántos elementos salieron en cada clase y bajo qué software/regla fueron clasificados.</li>
+        </ul>
+        <p style="margin-bottom:0;">
+          Desde la parte inferior del reporte puedes pulsar <strong>Copy</strong> (copiar texto), <strong>Open file</strong>
+          (abrir el IFC en tu visor predeterminado), <strong>Open folder</strong> (abrir la carpeta de salida) o <strong>Save report…</strong>
+          para adjuntar el acta de control de calidad junto a tu entregable.
+        </p>
+      </div>
+      <div class="col-img">
+        <div class="figure" style="margin-bottom:0; padding:6px;">
+          <img src="images/06-reporte.png" alt="Pestaña Reporte y validación IFC4" style="max-height: 98mm;" />
+          <div class="figcaption" style="margin-top:4px;">Figura 10 — Reporte de exportación con validador STEP/IFC4 en 0 errores.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin:7px 0 4px 0;">Solución rápida de problemas frecuentes (FAQ)</h2>
+    <table class="faq-table">
+      <thead>
+        <tr>
+          <th style="width:28%;">Síntoma / Situación</th>
+          <th style="width:29%;">Causa probable</th>
+          <th style="width:43%;">Solución paso a paso</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>No aparece la pestaña <em>NWD to IFC Gabotoxic</em> en Navisworks</strong></td>
+          <td>DLL bloqueada por Windows (<code>PLUGIN_LOAD_02</code>) o carpeta colocada en ruta incorrecta.</td>
+          <td>Verifica que <code>PackageContents.xml</code> esté directamente dentro de <code>%APPDATA%\Autodesk\ApplicationPlugins\NWDToIFCGabotoxic.bundle\</code>, ejecuta el comando <code>Unblock-File</code> de la Página 2 y reinicia Navisworks.</td>
+        </tr>
+        <tr>
+          <td><strong>El botón aparece pero el panel no abre</strong></td>
+          <td>La carpeta de año (<code>2025</code>, <code>2026</code> o <code>2027</code>) tiene una DLL compilada para otra versión de API.</td>
+          <td>Asegúrate de haber copiado el paquete completo <code>NWDToIFCGabotoxic.bundle</code> sin mezclar DLLs entre las carpetas <code>2025\</code>, <code>2026\</code> y <code>2027\</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>La exportación tarda varios minutos en un NWD grande</strong></td>
+          <td>Vínculos <em>DataTools</em> activos o una superficie topográfica con millones de triángulos (ej. <code>topo.dwg</code>).</td>
+          <td>1) Desactiva <code>Inicio → DataTools</code>. 2) Oculta superficies topográficas masivas o activa <em>Simplificar mallas</em> en <em>Opciones avanzadas</em>. 3) Usa exportación por <em>Múltiples sets (lote)</em> por disciplina.</td>
+        </tr>
+        <tr>
+          <td><strong>Faltan propiedades de Plant 3D, Smart 3D o AVEVA E3D</strong></td>
+          <td>El nivel de lectura está en <em>Solo geometría</em> u <em>Objeto padre</em>.</td>
+          <td>En la pestaña <strong>Datos</strong>, selecciona <strong>Geometría + todos los padres</strong> y vuelve a pulsar <strong>Detectar y configurar</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Algunos bloques salen como <code>IfcBuildingElementProxy</code></strong></td>
+          <td>Objetos genéricos (<em>Generic Models</em> o bloques DWG) sin categoría ni nombre reconocible.</td>
+          <td>Crea una regla en la pestaña <strong>Mapeo</strong> (por Set o por valor de propiedad) para asignarles su clase IFC4 exacta y guarda la regla en un perfil <code>.json</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>El software receptor no abre <code>.ifczip</code></strong></td>
+          <td>El visor o script destino solo acepta archivos <code>.ifc</code> sin comprimir.</td>
+          <td>En la pestaña <strong>Exportar → Formato IFC</strong>, desactiva el interruptor <strong>Escribir .ifczip</strong>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">
+    <span>NWD to IFC Gabotoxic v1.0.0 · Navisworks 2025 / 2026 / 2027 · Licencia MIT</span>
+    <span>Página 8 de 8</span>
+  </div>
+</div>
+
+</body>
+</html>

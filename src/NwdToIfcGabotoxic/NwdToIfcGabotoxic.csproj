@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <LangVersion>10.0</LangVersion>
+    <AssemblyName>NwdToIfcGabotoxic</AssemblyName>
+    <RootNamespace>Gabotoxic.NwdToIfc</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <OutputType>Library</OutputType>
+    <Product>NWD to IFC Gabotoxic</Product>
+    <Company>Gabotoxic</Company>
+    <Description>Exportador multi-software de Navisworks (.nwd/.nwf/.nwc) a IFC4/IFC2x3 optimizado para Plant 3D, Advance Steel, Tekla, Revit, Civil 3D, Smart 3D y AVEVA E3D.</Description>
+    <Version>1.0.0</Version>
+
+    <!-- Navisworks target year: 2025 (API v22), 2026 (API v23), 2027 (API v24) -->
+    <NavisworksYear Condition="'$(NavisworksYear)' == ''">2026</NavisworksYear>
+    <UseLocalNavisworks Condition="'$(NavisworksDir)' != ''">true</UseLocalNavisworks>
+
+    <NavisPkgVersion Condition="'$(NavisPkgVersion)' == '' and '$(NavisworksYear)' == '2025'">2025.0.0</NavisPkgVersion>
+    <NavisPkgVersion Condition="'$(NavisPkgVersion)' == '' and '$(NavisworksYear)' == '2026'">2026.0.1</NavisPkgVersion>
+    <NavisPkgVersion Condition="'$(NavisPkgVersion)' == '' and '$(NavisworksYear)' == '2027'">2027.0.0</NavisPkgVersion>
+
+    <BundleRoot>$(APPDATA)\Autodesk\ApplicationPlugins\NWDToIFCGabotoxic.bundle</BundleRoot>
+  </PropertyGroup>
+
+  <!-- Compile-time references via NuGet when NavisworksDir is not provided -->
+  <ItemGroup Condition="'$(UseLocalNavisworks)' != 'true'">
+    <PackageReference Include="Speckle.Navisworks.API" Version="$(NavisPkgVersion)">
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <!-- Compile-time references via local Navisworks installation -->
+  <ItemGroup Condition="'$(UseLocalNavisworks)' == 'true'">
+    <Reference Include="Autodesk.Navisworks.Api">
+      <HintPath>$(NavisworksDir)\Autodesk.Navisworks.Api.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Autodesk.Navisworks.ComApi">
+      <HintPath>$(NavisworksDir)\Autodesk.Navisworks.ComApi.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Autodesk.Navisworks.Interop.ComApi">
+      <HintPath>$(NavisworksDir)\Autodesk.Navisworks.Interop.ComApi.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <!-- Navisworks ribbon XAML is deployed as plain content, not WPF-compiled -->
+  <ItemGroup>
+    <Page Remove="NwdToIfcGabotoxic.xaml" />
+    <None Remove="NwdToIfcGabotoxic.xaml" />
+    <Content Include="NwdToIfcGabotoxic.xaml">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\mark_white.png" />
+  </ItemGroup>
+
+</Project>

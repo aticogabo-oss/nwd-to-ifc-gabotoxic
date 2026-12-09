@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RibbonControl
+    x:Uid="NwdToIfcGabotoxic"
+    xmlns="clr-namespace:Autodesk.Windows;assembly=AdWindows"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Autodesk.Navisworks.Gui.Roamer.AIRLook;assembly=navisworks.gui.roamer">
+
+  <RibbonTab Id="ID_Tab_GabotoxicNwdToIfc" Title="NWD to IFC Gabotoxic" KeyTip="GX">
+    <RibbonPanel x:Uid="RibbonPanel_Gabotoxic">
+      <RibbonPanelSource x:Uid="RibbonPanelSource_Gabotoxic" Title="Exportación IFC">
+        <local:NWRibbonButton x:Uid="Button_GabotoxicOpenPane" Id="ID_Button_GabotoxicOpenPane"
+                              Size="Large"
+                              ShowText="True"
+                              Orientation="Vertical" />
+        <local:NWRibbonButton x:Uid="Button_GabotoxicAbout" Id="ID_Button_GabotoxicAbout"
+                              Size="Large"
+                              ShowText="True"
+                              Orientation="Vertical" />
+      </RibbonPanelSource>
+    </RibbonPanel>
+  </RibbonTab>
+
+</RibbonControl>
